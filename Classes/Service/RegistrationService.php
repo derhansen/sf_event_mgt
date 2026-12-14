@@ -14,6 +14,7 @@ namespace DERHANSEN\SfEventMgt\Service;
 use DateTime;
 use DERHANSEN\SfEventMgt\Domain\Model\Event;
 use DERHANSEN\SfEventMgt\Domain\Model\FrontendUser;
+use DERHANSEN\SfEventMgt\Domain\Model\PriceOption;
 use DERHANSEN\SfEventMgt\Domain\Model\Registration;
 use DERHANSEN\SfEventMgt\Domain\Repository\FrontendUserRepository;
 use DERHANSEN\SfEventMgt\Domain\Repository\RegistrationRepository;
@@ -420,8 +421,9 @@ class RegistrationService
         ServerRequestInterface $request
     ): float {
         $price = $event->getPrice();
-        if ($registration->getPriceOption()) {
-            $price = $registration->getPriceOption()->getPrice();
+        $priceOption = $this->getActivePriceOptionForRegistration($event, $registration);
+        if ($priceOption !== null) {
+            $price = $priceOption->getPrice();
         }
 
         $modifyRegistrationPriceEvent = new ModifyRegistrationPriceEvent($price, $event, $registration, $request);
@@ -436,11 +438,33 @@ class RegistrationService
     public function getRegistrationTaxRate(Event $event, Registration $registration): float
     {
         $taxRate = $event->getTaxRate();
-        if ($registration->getPriceOption()) {
-            $taxRate = $registration->getPriceOption()->getTaxRate();
+        $priceOption = $this->getActivePriceOptionForRegistration($event, $registration);
+        if ($priceOption !== null) {
+            $taxRate = $priceOption->getTaxRate();
         }
 
         return $taxRate;
+    }
+
+    /**
+     * Returns the price option of the given registration, if it is an active price option of the given event.
+     * Returns null, if the registration has no price option or if the price option does not belong to the event
+     * or is not valid anymore.
+     */
+    protected function getActivePriceOptionForRegistration(Event $event, Registration $registration): ?PriceOption
+    {
+        $priceOption = $registration->getPriceOption();
+        if ($priceOption === null) {
+            return null;
+        }
+
+        foreach ($event->getActivePriceOptions() as $activePriceOption) {
+            if ($activePriceOption->getUid() === $priceOption->getUid()) {
+                return $activePriceOption;
+            }
+        }
+
+        return null;
     }
 
     /**

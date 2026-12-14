@@ -842,4 +842,62 @@ class RegistrationServiceTest extends FunctionalTestCase
 
         self::assertEquals(7.00, $result);
     }
+
+    #[Test]
+    public function evaluateRegistrationPriceIgnoresPriceOptionOfOtherEvent(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/registration_price_calculations.csv');
+
+        /** @var Registration $registration */
+        $registration = $this->registrationRepository->findByUid(7);
+        $event = $registration->getEvent();
+
+        $serverRequest = new ServerRequest();
+        $result = $this->subject->evaluateRegistrationPrice($event, $registration, $serverRequest);
+
+        self::assertEquals(30.00, $result);
+    }
+
+    #[Test]
+    public function evaluateRegistrationPriceIgnoresExpiredPriceOption(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/registration_price_calculations.csv');
+
+        /** @var Registration $registration */
+        $registration = $this->registrationRepository->findByUid(8);
+        $event = $registration->getEvent();
+
+        $serverRequest = new ServerRequest();
+        $result = $this->subject->evaluateRegistrationPrice($event, $registration, $serverRequest);
+
+        self::assertEquals(40.00, $result);
+    }
+
+    #[Test]
+    public function getRegistrationTaxRateIgnoresPriceOptionOfOtherEvent(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/registration_price_calculations.csv');
+
+        /** @var Registration $registration */
+        $registration = $this->registrationRepository->findByUid(7);
+        $event = $registration->getEvent();
+
+        $result = $this->subject->getRegistrationTaxRate($event, $registration);
+
+        self::assertEquals(7.00, $result);
+    }
+
+    #[Test]
+    public function getRegistrationTaxRateIgnoresExpiredPriceOption(): void
+    {
+        $this->importCSVDataSet(__DIR__ . '/../Fixtures/registration_price_calculations.csv');
+
+        /** @var Registration $registration */
+        $registration = $this->registrationRepository->findByUid(8);
+        $event = $registration->getEvent();
+
+        $result = $this->subject->getRegistrationTaxRate($event, $registration);
+
+        self::assertEquals(19.00, $result);
+    }
 }

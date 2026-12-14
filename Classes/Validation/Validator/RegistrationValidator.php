@@ -192,8 +192,15 @@ class RegistrationValidator extends AbstractValidator
     protected function validatePriceOption(Registration $registration): void
     {
         $event = $registration->getEvent();
-        if ($event === null || $event->getActivePriceOptions() === []) {
-            // No price option check, since event has no price options
+        if ($event === null) {
+            return;
+        }
+
+        if ($event->getActivePriceOptions() === []) {
+            // Event has no active price options, so a submitted price option is always invalid
+            if ($registration->getPriceOption() !== null) {
+                $this->addInvalidPriceOptionError();
+            }
             return;
         }
 
@@ -209,13 +216,18 @@ class RegistrationValidator extends AbstractValidator
         }
 
         if ($this->isInvalidPriceOption($registration->getPriceOption(), $event)) {
-            $message = LocalizationUtility::translate('validation.invalid_priceoption', 'SfEventMgt');
-            $error = new Error(
-                $message ?? 'Invalid price option selected.',
-                1727776820
-            );
-            $this->result->forProperty('priceOption')->addError($error);
+            $this->addInvalidPriceOptionError();
         }
+    }
+
+    protected function addInvalidPriceOptionError(): void
+    {
+        $message = LocalizationUtility::translate('validation.invalid_priceoption', 'SfEventMgt');
+        $error = new Error(
+            $message ?? 'Invalid price option selected.',
+            1727776820
+        );
+        $this->result->forProperty('priceOption')->addError($error);
     }
 
     protected function validateTcaSchemaFieldLength(Registration $registration): void

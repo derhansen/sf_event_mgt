@@ -6,12 +6,17 @@ tx_sfeventmgt_domain_model_registration
 ,4,0,101,Alice,Smith,alice@domain.tld,25.50,0,1,0
 ,5,0,102,Bob,Jones,bob@domain.tld,15.00,0,2,1
 ,6,0,102,Betty,Jones,betty@domain.tld,20.00,5,1,2
+,7,0,103,Mallory,Foreign,mallory@domain.tld,0.00,0,1,1
+,8,0,104,Eve,Expired,eve@domain.tld,0.00,0,1,3
 "tx_sfeventmgt_domain_model_event"
-,"uid","pid","startdate","enddate","title","price","tax_rate","enable_registration","enable_payment"
-,100,6,2043654941,2043654941,"Event with multiple registrations",10.00,19.00,1,1
-,101,6,2043654941,2043654941,"Event with single registration",25.50,7.00,1,1
-,102,6,2043654941,2043654941,"Event with price options",10.00,19.00,1,1
+,"uid","pid","startdate","enddate","title","price","tax_rate","enable_registration","enable_payment","price_options"
+,100,6,2043654941,2043654941,"Event with multiple registrations",10.00,19.00,1,1,0
+,101,6,2043654941,2043654941,"Event with single registration",25.50,7.00,1,1,0
+,102,6,2043654941,2043654941,"Event with price options",10.00,19.00,1,1,2
+,103,6,2043654941,2043654941,"Event without price options",30.00,7.00,1,1,0
+,104,6,2043654941,2043654941,"Event with expired price option only",40.00,19.00,1,1,1
 "tx_sfeventmgt_domain_model_priceoption"
-,"uid","pid","event","price","tax_rate","title"
-,1,6,102,15.00,19.00,"Standard Price"
-,2,6,102,20.00,7.00,"Early Bird Price"
+,"uid","pid","event","price","tax_rate","title","valid_until"
+,1,6,102,15.00,19.00,"Standard Price",0
+,2,6,102,20.00,7.00,"Early Bird Price",0
+,3,6,104,5.00,7.00,"Expired Early Bird Price",946684800
