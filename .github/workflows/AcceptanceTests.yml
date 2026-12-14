@@ -13,6 +13,17 @@ jobs:
         ports:
           - 1025:1025
           - 8025:8025
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
 
     strategy:
       matrix:
@@ -29,9 +40,6 @@ jobs:
         with:
           php-version: ${{ matrix.env.php }}
           tools: composer:v2
-
-      - name: Start MySQL
-        run: sudo /etc/init.d/mysql start
 
       # Directory permissions for .composer are wrong, so we remove the complete directory
       # https://github.com/actions/virtual-environments/issues/824
