@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace DERHANSEN\SfEventMgt\Tests\Functional\Validation\Validator;
 
+use DateTime;
 use DERHANSEN\SfEventMgt\Domain\Model\Event;
 use DERHANSEN\SfEventMgt\Domain\Model\PriceOption;
 use DERHANSEN\SfEventMgt\Domain\Model\Registration;
@@ -201,6 +202,135 @@ class RegistrationValidatorTest extends FunctionalTestCase
         self::assertCount(1, $errors);
         self::assertTrue(isset($errors['priceOption']));
         self::assertEquals(1727776820, $errors['priceOption']->getFirstError()->getCode());
+    }
+
+    #[Test]
+    public function registrationInvalidWhenPriceOptionSubmittedForEventWithoutPriceOptions(): void
+    {
+        $foreignPriceOption = new PriceOption();
+        $foreignPriceOption->_setProperty('uid', 22);
+        $foreignPriceOption->setPrice(50.00);
+
+        $event = new Event();
+        $event->setPrice(800.00);
+
+        $registration = new Registration();
+        $registration->setPriceOption($foreignPriceOption);
+        $registration->setFirstname('Torben');
+        $registration->setLastname('Hansen');
+        $registration->setEmail('derhansen@gmail.com');
+        $registration->setEvent($event);
+
+        $subject = new RegistrationValidator(
+            $this->get(ConfigurationManager::class),
+            $this->get(EventDispatcherInterface::class)
+        );
+        $subject->setRequest($this->request);
+
+        $result = $subject->validate($registration);
+        self::assertTrue($result->hasErrors());
+        $errors = $result->getSubResults();
+        self::assertCount(1, $errors);
+        self::assertTrue(isset($errors['priceOption']));
+        self::assertEquals(1727776820, $errors['priceOption']->getFirstError()->getCode());
+    }
+
+    #[Test]
+    public function registrationInvalidWhenExpiredPriceOptionSubmittedForEventWithOnlyExpiredPriceOptions(): void
+    {
+        $expiredPriceOption = new PriceOption();
+        $expiredPriceOption->_setProperty('uid', 11);
+        $expiredPriceOption->setPrice(100.00);
+        $expiredPriceOption->setValidUntil(new DateTime('-3 days'));
+
+        $event = new Event();
+        $event->setPrice(500.00);
+        $event->addPriceOptions($expiredPriceOption);
+
+        $registration = new Registration();
+        $registration->setPriceOption($expiredPriceOption);
+        $registration->setFirstname('Torben');
+        $registration->setLastname('Hansen');
+        $registration->setEmail('derhansen@gmail.com');
+        $registration->setEvent($event);
+
+        $subject = new RegistrationValidator(
+            $this->get(ConfigurationManager::class),
+            $this->get(EventDispatcherInterface::class)
+        );
+        $subject->setRequest($this->request);
+
+        $result = $subject->validate($registration);
+        self::assertTrue($result->hasErrors());
+        $errors = $result->getSubResults();
+        self::assertCount(1, $errors);
+        self::assertTrue(isset($errors['priceOption']));
+        self::assertEquals(1727776820, $errors['priceOption']->getFirstError()->getCode());
+    }
+
+    #[Test]
+    public function registrationInvalidWhenExpiredPriceOptionSubmittedForEventWithActivePriceOptions(): void
+    {
+        $expiredPriceOption = new PriceOption();
+        $expiredPriceOption->_setProperty('uid', 11);
+        $expiredPriceOption->setPrice(100.00);
+        $expiredPriceOption->setValidUntil(new DateTime('-3 days'));
+
+        $activePriceOption = new PriceOption();
+        $activePriceOption->_setProperty('uid', 12);
+        $activePriceOption->setPrice(500.00);
+
+        $event = new Event();
+        $event->addPriceOptions($expiredPriceOption);
+        $event->addPriceOptions($activePriceOption);
+
+        $registration = new Registration();
+        $registration->setPriceOption($expiredPriceOption);
+        $registration->setFirstname('Torben');
+        $registration->setLastname('Hansen');
+        $registration->setEmail('derhansen@gmail.com');
+        $registration->setEvent($event);
+
+        $subject = new RegistrationValidator(
+            $this->get(ConfigurationManager::class),
+            $this->get(EventDispatcherInterface::class)
+        );
+        $subject->setRequest($this->request);
+
+        $result = $subject->validate($registration);
+        self::assertTrue($result->hasErrors());
+        $errors = $result->getSubResults();
+        self::assertCount(1, $errors);
+        self::assertTrue(isset($errors['priceOption']));
+        self::assertEquals(1727776820, $errors['priceOption']->getFirstError()->getCode());
+    }
+
+    #[Test]
+    public function registrationValidWhenNoPriceOptionSubmittedForEventWithOnlyExpiredPriceOptions(): void
+    {
+        $expiredPriceOption = new PriceOption();
+        $expiredPriceOption->_setProperty('uid', 11);
+        $expiredPriceOption->setPrice(100.00);
+        $expiredPriceOption->setValidUntil(new DateTime('-3 days'));
+
+        $event = new Event();
+        $event->setPrice(500.00);
+        $event->addPriceOptions($expiredPriceOption);
+
+        $registration = new Registration();
+        $registration->setFirstname('Torben');
+        $registration->setLastname('Hansen');
+        $registration->setEmail('derhansen@gmail.com');
+        $registration->setEvent($event);
+
+        $subject = new RegistrationValidator(
+            $this->get(ConfigurationManager::class),
+            $this->get(EventDispatcherInterface::class)
+        );
+        $subject->setRequest($this->request);
+
+        $result = $subject->validate($registration);
+        self::assertFalse($result->hasErrors());
     }
 
     #[Test]
