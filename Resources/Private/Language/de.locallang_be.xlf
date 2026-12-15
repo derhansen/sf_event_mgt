@@ -15,9 +15,61 @@
         <source>Event Management</source>
         <target state="final">Veranstaltungsverwaltung</target>
       </trans-unit>
+      <trans-unit id="plugin.pieventlist.title" approved="yes">
+        <source>Event list</source>
+        <target state="final">Listenansicht</target>
+      </trans-unit>
       <trans-unit id="plugin.pieventlist.description" approved="yes">
         <source>Display of events chosen by various optional properties like storage page, categories,...</source>
         <target state="final">Anzeige von Veranstaltungen anhand verschiedener optionaler Merkmale wie Speicherseite, Kategorien,...</target>
+      </trans-unit>
+      <trans-unit id="plugin.pieventdetail.title" approved="yes">
+        <source>Event details</source>
+        <target state="final">Detailansicht</target>
+      </trans-unit>
+      <trans-unit id="plugin.pieventdetail.description" approved="yes">
+        <source>Display the detail page for events.</source>
+        <target state="final">Detailseite für Veranstaltungen anzeigen.</target>
+      </trans-unit>
+      <trans-unit id="plugin.pieventregistration.title" approved="yes">
+        <source>Event registration form</source>
+        <target state="final">Anmeldeformular</target>
+      </trans-unit>
+      <trans-unit id="plugin.pieventregistration.description" approved="yes">
+        <source>Display the registration form for events.</source>
+        <target state="final">Zeigt das Anmeldeformular für Veranstaltungen an.</target>
+      </trans-unit>
+      <trans-unit id="plugin.pieventsearch.title" approved="yes">
+        <source>Event search (Form and Results)</source>
+        <target state="final">Veranstaltungssuche (Formular und Ergebnisse)</target>
+      </trans-unit>
+      <trans-unit id="plugin.pieventsearch.description" approved="yes">
+        <source>Display a search form for events with various filter options.</source>
+        <target state="final">Ein Suchformular für Ereignisse mit verschiedenen Filteroptionen anzeigen.</target>
+      </trans-unit>
+      <trans-unit id="plugin.pieventcalendar.title" approved="yes">
+        <source>Event calendar</source>
+        <target state="final">Veranstaltungskalender</target>
+      </trans-unit>
+      <trans-unit id="plugin.pieventcalendar.description" approved="yes">
+        <source>Display a calendar of events chosen by various optional properties.</source>
+        <target state="final">Zeigt einen Kalender der Veranstaltungen, die von verschiedenen optionalen Eigenschaften ausgewählt wurden.</target>
+      </trans-unit>
+      <trans-unit id="plugin.pipayment.title" approved="yes">
+        <source>Event payment</source>
+        <target state="final">Bezahlansicht</target>
+      </trans-unit>
+      <trans-unit id="plugin.pipayment.description" approved="yes">
+        <source>Display the payment process for events.</source>
+        <target state="final">Zeigt den Zahlungsvorgang für Veranstaltungen an.</target>
+      </trans-unit>
+      <trans-unit id="plugin.piuserreg.title" approved="yes">
+        <source>Event registrations (frontend user)</source>
+        <target state="final">Veranstaltungsanmeldung (Frontend Benutzer)</target>
+      </trans-unit>
+      <trans-unit id="plugin.piuserreg.description" approved="yes">
+        <source>Display event registrations for the current logged-in frontend user.</source>
+        <target state="final">Anmeldungen für den eingeloggten User anzeigen.</target>
       </trans-unit>
       <trans-unit id="flexforms_tab.settings" approved="yes">
         <source>Settings</source>
@@ -516,6 +568,10 @@
       <trans-unit id="administration.notificationsDisabled.description" approved="yes">
         <source>Notifications have been disabled system wide for the Extension in TypoScript configuration.</source>
         <target state="final">Benachrichtigungen wurden für die Erweiterung in der TypoScript-Konfiguration systemweit deaktiviert.</target>
+      </trans-unit>
+      <trans-unit id="reset" approved="yes">
+        <source>Reset</source>
+        <target state="final">Zurücksetzen</target>
       </trans-unit>
       <trans-unit id="events-folder" approved="yes">
         <source>Events</source>
